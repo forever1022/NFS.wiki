@@ -1,0 +1,70 @@
+
+NFS3_OK
+表示呼叫已成功完成。
+NFS3ERR_PERM
+不是所有者。调用者没有正确的所有权来执行请求的操作。
+NFS3ERR_NOENT
+无此文件或目录。指定的文件或目录名称不存在。
+NFS3ERR_IO
+I / O错误。操作正在进行时发生了某种硬错误。例如，这可能是磁盘错误。
+NFS3ERR_NXIO
+没有这样的设备或地址。
+NFS3ERR_ACCES
+没有权限。调用者没有执行请求的操作的正确权限。将此与NFS3ERR_PERM进行对比 ，后者将自身限制为所有者权限失败。
+NFS3ERR_EXIST
+文件已存在。指定的文件已存在。
+NFS3ERR_XDEV
+呼叫者尝试进行跨设备硬链接。
+NFS3ERR_NODEV
+无此设备。
+NFS3ERR_NOTDIR
+不是目录。调用者在目录操作中指定了非目录。
+NFS3ERR_ISDIR
+是一个目录。调用者在非目录操作中指定了一个目录。
+NFS3ERR_INVAL
+操作的参数无效或参数不受支持。两个示例是 在符号链接以外的对象上尝试 READLINK，或尝试 在不支持此操作的服务器上设置 SETATTR时间字段。
+NFS3ERR_FBIG
+文件过大。该操作会导致文件超出服务器限制。
+NFS3ERR_NOSPC
+设备上没有剩余空间。该操作会导致服务器的文件系统超出其限制。
+NFS3ERR_ROFS
+只读文件系统。尝试在只读文件系统上进行修改操作。
+NFS3ERR_MLINK
+太多的硬链接。
+NFS3ERR_NAMETOOLONG
+
+操作中的文件名太长。
+NFS3ERR_NOTEMPTY
+
+尝试删除非空目录。
+NFS3ERR_DQUOT
+超出资源（配额）硬限制。已超出用户在服务器上的资源限制。
+NFS3ERR_STALE
+文件句柄无效。参数中给出的文件句柄无效。该文件句柄引用的文件不再存在，或者已取消对该文件的访问。
+NFS3ERR_REMOTE
+路径中的远程级别太多。参数中给出的文件句柄引用服务器上非本地文件系统上的文件。
+NFS3ERR_BADHANDLE
+
+无效的NFS文件句柄。文件句柄内部一致性检查失败。
+NFS3ERR_NOT_SYNC
+
+在SETATTR 操作期间检测到更新同步不匹配 。
+NFS3ERR_BAD_COOKIE
+
+一个 READDIR 或 READDIRPLUS Cookie是陈旧的。
+NFS3ERR_NOTSUPP
+
+不支持该操作。
+NFS3ERR_TOOSMALL
+
+缓冲区或请求太小。
+NFS3ERR_SERVERFAULT
+
+服务器上发生错误，该错误未映射到任何有效的NFS版本3协议错误值。客户端应将此转换为适当的错误。基于XPG系统的客户可以选择将其转换为 EIO。
+NFS3ERR_BADTYPE
+
+尝试创建服务器不支持的类型的对象。
+NFS3ERR_JUKEBOX
+
+服务器发起了请求，但未能及时完成。客户端应该等待，然后使用新的RPC事务ID尝试请求。例如，应从支持分层存储的服务器返回此错误，并接收处理已迁移文件的请求。在这种情况下，服务器应该启动移民过程并使用此错误响应客户端。
+ftype3
